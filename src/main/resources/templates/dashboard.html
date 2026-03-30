@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Dashboard — ENS OAuth2</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f7fafc; padding: 40px 20px; }
+        .container { max-width: 700px; margin: 0 auto; }
+        h1 { font-size: 22px; color: #2d3748; margin-bottom: 24px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .stat-icon { font-size: 32px; margin-bottom: 8px; }
+        .stat-label { font-size: 12px; color: #718096; text-transform: uppercase; }
+        .stat-value { font-size: 18px; font-weight: 700; color: #2d3748; margin-top: 4px; }
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 16px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            background: #667eea;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1> Dashboard — Bonjour, <span th:text="${userName}">Utilisateur</span> !</h1>
+
+    <div class="grid">
+        <div class="stat-card">
+            <div class="stat-label">Statut</div>
+            <div class="stat-value" style="color:#48bb78;">Connecté</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Protocole</div>
+            <div class="stat-value">OAuth2</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Email</div>
+            <div class="stat-value" style="font-size:13px;" th:text="${email}">—</div>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3 style="margin-bottom:12px;">ℹÀ propos de cette session</h3>
+        <p style="font-size:14px;color:#4a5568;line-height:1.7;">
+            Cette session a été établie via le flux <strong>Authorization Code</strong> d'OAuth2.
+            Google a délivré un <em>ID Token</em> (JWT) contenant vos informations d'identité,
+            ainsi qu'un <em>Access Token</em> permettant d'accéder aux ressources protégées.
+            Spring Security gère automatiquement la validation des tokens et la création de session.
+        </p>
+    </div>
+
+    <a href="/profile" class="btn">👤 Voir mon Profil</a>
+    <a href="/logout" class="btn" style="background:#fc8181;">Déconnexion</a>
+</div>
+</body>
+</html>

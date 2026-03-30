@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Profil — ENS OAuth2</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f7fafc;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container { max-width: 700px; margin: 0 auto; }
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .page-title { font-size: 20px; color: #2d3748; font-weight: 700; }
+        .nav-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 16px;
+        }
+        /* Carte profil principale */
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+            object-fit: cover;
+        }
+        .profile-avatar-placeholder {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+        }
+        .profile-name { font-size: 22px; font-weight: 700; color: #2d3748; }
+        .profile-email { color: #718096; font-size: 15px; margin-top: 4px; }
+        .verified-badge {
+            display: inline-block;
+            background: #c6f6d5;
+            color: #276749;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-top: 6px;
+        }
+        /* Cartes d'infos */
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 16px;
+        }
+        .info-card h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #a0aec0;
+            margin-bottom: 16px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: #718096; font-weight: 500; }
+        .info-value { color: #2d3748; font-weight: 600; }
+        /* Attributs bruts du token (pédagogique) */
+        .token-attrs {
+            background: #1a202c;
+            color: #68d391;
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        /* Boutons */
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: opacity 0.2s;
+            margin-right: 8px;
+        }
+        .btn:hover { opacity: 0.85; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-danger { background: #fc8181; color: white; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Barre de navigation -->
+    <div class="header-bar">
+        <span class="page-title">Mon Profil OAuth2</span>
+        <div class="nav-links">
+            <a href="/"> Accueil</a>
+            <a href="/dashboard"> Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Carte identité principale -->
+    <div class="profile-card">
+        <!-- Photo de profil ou placeholder -->
+        <img th:if="${picture}" th:src="${picture}"
+             class="profile-avatar" alt="Photo de profil"/>
+        <div th:unless="${picture}" class="profile-avatar-placeholder">
+            <span th:text="${firstName != null ? firstName.substring(0,1) : '?'}">?</span>
+        </div>
+
+        <div>
+            <div class="profile-name" th:text="${fullName}">Nom Complet</div>
+            <div class="profile-email" th:text="${email}">email@example.com</div>
+            <span class="verified-badge">✓ Compte Google vérifié</span>
+        </div>
+    </div>
+
+    <!-- Informations du profil -->
+    <div class="info-card">
+        <h3> Informations du Profil (ID Token)</h3>
+
+        <div class="info-row">
+            <span class="info-label">Prénom</span>
+            <span class="info-value" th:text="${firstName}">—</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Nom de famille</span>
+            <span class="info-value" th:text="${lastName}">—</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Adresse email</span>
+            <span class="info-value" th:text="${email}">—</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Locale / Langue</span>
+            <span class="info-value" th:text="${locale != null ? locale : 'Non disponible'}">—</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Fournisseur d'identité</span>
+            <span class="info-value"> Google (OpenID Connect)</span>
+        </div>
+    </div>
+
+    <!-- Attributs bruts du token (pédagogique) -->
+    <div class="info-card">
+        <h3> Claims bruts du ID Token (usage pédagogique)</h3>
+        <div class="token-attrs">
+            <div th:each="entry : ${allAttributes}">
+                <span th:text="${entry.key}">clé</span> : <span th:text="${entry.value}">valeur</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div style="margin-top: 8px;">
+        <a href="/dashboard" class="btn btn-primary"> Voir le Dashboard</a>
+        <a href="/logout" class="btn btn-danger"> Se déconnecter</a>
+    </div>
+
+</div>
+</body>
+</html>

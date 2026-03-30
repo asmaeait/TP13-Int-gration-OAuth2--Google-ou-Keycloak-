@@ -1,0 +1,43 @@
+# ============================================================
+# Configuration principale de l'application Spring Boot
+# Protocole : OAuth2 + OpenID Connect (OIDC)
+# ============================================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ENS-OAuth2-Security-TP
+
+  # -- Configuration Thymeleaf --
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+
+  security:
+    oauth2:
+      client:
+        registration:
+
+          # -----------------------------------------------
+          # Fournisseur : Google (OAuth2 + OIDC)
+          # -----------------------------------------------
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - profile
+              - email
+            client-name: "Se connecter avec Google"
+
+        provider:
+          google:
+            issuer-uri: https://accounts.google.com
+
+# -- Logs debug OAuth2 --
+logging:
+  level:
+    org.springframework.security: DEBUG
+    ma.ens.security: DEBUG
